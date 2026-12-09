@@ -12,6 +12,10 @@ VERSION = b'version="ntpd 4.2.6p5@1.2349-o Fri Apr 13 2018 (1)", processor="x86_
           b'clk_jitter=0.1, clk_wander=0.01'
 
 
+PEERS = {40001: b'srcadr=10.77.0.10, srcport=123, dstadr=10.77.0.50, stratum=2, refid=GPS, reach=377',
+         40002: b'srcadr=pool.corp.local, srcport=123, stratum=3, refid=10.77.0.10, reach=17'}
+
+
 def ts(t):
     t += NTP_EPOCH
     return struct.pack(">II", int(t), int((t % 1) * 2 ** 32))
@@ -45,12 +49,18 @@ class FakeNTP:
                 pkt = bytes([(0 << 6) | (4 << 3) | 4, self.stratum, 6, 0xE9]) + struct.pack(">II", 100, 2000) + socket.inet_aton("10.77.0.10")
                 pkt += ts(now - 30) + data[40:48] + ts(now) + ts(now)
                 self.s.sendto(pkt, addr)
+            elif mode == 6 and self.mode6 and data[1] & 0x1F == 1:          # READSTAT: association ids + status words
+                body = b"".join(struct.pack(">HH", a, 0x9614) for a in PEERS)
+                hdr = bytes([0x16, 0x80 | 1]) + data[2:4] + b"\x06\x15" + b"\x00\x00" + struct.pack(">HH", 0, len(body))
+                self.s.sendto(hdr + body, addr)
             elif mode == 6 and self.mode6 and data[1] & 0x1F == 2:
                 seq = data[2:4]
+                assoc = struct.unpack(">H", data[6:8])[0]
+                text = PEERS.get(assoc, VERSION)
                 chunk = 468
-                for i in range(0, len(VERSION), chunk):
-                    part = VERSION[i:i + chunk]
-                    more = 0x20 if i + chunk < len(VERSION) else 0
+                for i in range(0, len(text), chunk):
+                    part = text[i:i + chunk]
+                    more = 0x20 if i + chunk < len(text) else 0
                     hdr = bytes([0x16, 0x80 | more | 2]) + seq + b"\x06\x15" + b"\x00\x00" + struct.pack(">HH", i, len(part))
                     self.s.sendto(hdr + part + b"\x00" * (-len(part) % 4), addr)
             elif mode == 7 and self.mode7 and len(data) >= 4 and data[3] == 42:

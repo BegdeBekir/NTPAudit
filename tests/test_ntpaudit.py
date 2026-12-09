@@ -7,7 +7,7 @@ from ntpaudit import cli
 
 
 def args(**kw):
-    a = argparse.Namespace(timeout=1.0, port=123, max_offset=60, no_mode6=False, no_monlist=False)
+    a = argparse.Namespace(timeout=1.0, port=123, max_offset=60, no_mode6=False, no_monlist=False, no_peers=False, no_chrony=True)
     a.__dict__.update(kw)
     return a
 
@@ -116,3 +116,25 @@ def test_version_of():
 def test_parser():
     a = cli.parser().parse_args(["10.0.0.1", "--max-offset", "5"])
     assert a.max_offset == 5 and a.port == 123
+
+
+def test_mode6_peers():
+    srv = start()
+    try:
+        res = run(srv)
+        row = res[0][0]
+        assert row["peers"] == "10.77.0.10 (st 2), pool.corp.local (st 3)"
+        mode6 = checks(res)["ntp-mode6"]
+        assert [p["assoc"] for p in mode6.evidence["peers"]] == [40001, 40002]
+        assert run(srv, no_peers=True)[0][0]["peers"] == ""
+    finally:
+        srv.close()
+
+
+def test_chrony_cmdmon_parse(monkeypatch):
+    def fake_udp(host, port, payload, timeout, multi=False, max_packets=2000):
+        assert port == 323 and payload[:2] == bytes([6, 1]) and len(payload) >= 96
+        rep = bytes([6, 2, 0, 0]) + (14).to_bytes(2, "big") + (2).to_bytes(2, "big") + (0).to_bytes(2, "big") + bytes(6) + payload[8:12] + bytes(8)
+        return [rep + (3).to_bytes(4, "big")]
+    monkeypatch.setattr(cli, "udp", fake_udp)
+    assert cli.chrony_cmdmon("10.0.0.5", 1) == {"status": "success", "sources": 3}
