@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1114" height="294" viewBox="0 0 1114 294" role="img" aria-label="ntpaudit — network lab (Samba AD + services)">
+<rect width="1114" height="294" rx="10" fill="#0d1117"/>
+<rect width="1114" height="30" rx="10" fill="#161b22"/><rect y="20" width="1114" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="557" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">ntpaudit — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">ntpaudit --from scan.json</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST        STRATUM  REFERENCE   OFFSET (s)  VERSION  MODE 6  MONLIST             UPSTREAM PEERS</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">----------  -------  ----------  ----------  -------  ------  ------------------  -----------------------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.20  3        10.77.0.10  -0.0        4.2.6p5  yes     30 clients, 2200 B  10.77.0.10 (st 2), pool.corp.local (st 3)</tspan></text>
+<text x="20" y="161"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="179"><tspan fill="#484f58">--------  --------------  --------------------------------------------------------------------------------------------------------------</tspan></text>
+<text x="20" y="197"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.20:123  ntpd 4.2.6p5: Stack buffer overflows in crypto_recv / ctl_putdata / configure: remote code execution (CVE-201…</tspan></text>
+<text x="20" y="215"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.20:123  NTP MONLIST enabled (CVE-2013-5211)</tspan></text>
+<text x="20" y="233"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.20:123  ntpd 4.2.6p5: Crypto-NAK: peer authentication bypass (time can be set by an attacker) (CVE-2015-7871)</tspan></text>
+<text x="20" y="251"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.20:123  End-of-life ntpd 4.2.6p5</tspan></text>
+<text x="20" y="269"><tspan fill="#5dade2" font-weight="bold">LOW</tspan><tspan fill="#c9d1d9">       10.77.0.20:123  NTP mode 6 queries answered</tspan></text>
+</g>
+</svg>

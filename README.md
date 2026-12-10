@@ -4,6 +4,10 @@
 
 **Audit internal NTP servers — domain controllers, routers, appliances, Linux ntpd — for the clock they hand out, the mode 6 control queries that leak version, OS and peers, MONLIST amplification and client disclosure, and ntpd releases with known CVEs.**
 
+![NTPAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Time is infrastructure: Kerberos rejects tickets beyond five minutes of skew, logs stop lining up, certificates
 look expired. And old ntpd is a classic finding on internal networks.
 
